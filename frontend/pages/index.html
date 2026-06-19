@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>भृकुटी मार्केट | Next-Gen E-Commerce</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        भृकुटी मार्केट
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">Shop</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-trigger">Categories ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html?category=All">All Products</a></li>
+            <li><a href="index.html?category=Phones">Phones</a></li>
+            <li><a href="index.html?category=Laptops">Laptops</a></li>
+            <li><a href="index.html?category=Wearables">Wearables</a></li>
+            <li><a href="index.html?category=Audio">Audio</a></li>
+          </ul>
+        </li>
+        <li class="cart-icon-wrapper">
+          <a href="cart.html" id="nav-cart">
+            Cart 🛒
+            <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Body Content -->
+  <main>
+    <!-- Hero Banner -->
+    <div class="hero glass-panel">
+      <div class="hero-content">
+        <h1>Experience the<br>Future of Shopping</h1>
+        <p>Explore our curated selection of ultra-premium electronics, meticulously designed for modern workflows and everyday luxury.</p>
+        <a href="#shop-section" class="btn btn-primary" style="color: #0b0f19;">Browse Collection</a>
+      </div>
+      <div class="hero-image-container">
+        <!-- Floating representation icon or mock image -->
+        <div style="font-size: 10rem; filter: drop-shadow(0 10px 20px rgba(0,242,254,0.4)); animation: float 4s ease-in-out infinite;">🛍️</div>
+      </div>
+    </div>
+
+    <!-- Product Section -->
+    <section id="shop-section" style="scroll-margin-top: 100px;">
+      <div class="search-filter-bar glass-panel" style="flex-direction: column; align-items: stretch; gap: 1.2rem;">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem;">
+          <h2 style="font-size: 1.5rem; font-weight: 600;">Our Products</h2>
+          <div class="search-input-wrapper" style="width: 100%; max-width: 350px;">
+            <input type="text" id="search-input" placeholder="Search devices, accessories...">
+          </div>
+        </div>
+        <!-- Category Tabs -->
+        <div class="category-tabs" id="category-tabs" style="display: flex; gap: 0.75rem; overflow-x: auto; padding-bottom: 0.25rem;">
+          <button class="category-tab active" data-category="All">All</button>
+          <button class="category-tab" data-category="Phones">Phones</button>
+          <button class="category-tab" data-category="Laptops">Laptops</button>
+          <button class="category-tab" data-category="Wearables">Wearables</button>
+          <button class="category-tab" data-category="Audio">Audio</button>
+        </div>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+        <!-- Products will be dynamically loaded here by product.js -->
+      </div>
+    </section>
+  </main>
+
+  <!-- Global notification toasts -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <span class="logo-icon"></span>
+          भृकुटी मार्केट
+        </a>
+        <p style="max-width: 280px; font-size: 0.95rem; line-height: 1.5;">Kathmandu's premier online destination for next-gen electronics, luxury accessories, and premium tech workflows.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Facebook">🌐</a>
+          <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-icon" aria-label="Instagram">📸</a>
+          <a href="#" class="social-icon" aria-label="GitHub">💻</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="index.html">Browse Collection</a></li>
+          <li><a href="index.html#shop-section">Categories</a></li>
+          <li><a href="cart.html">View Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="admin.html">My Dashboard</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul style="gap: 0.5rem; font-size: 0.95rem;">
+          <li>📍 Bhrikuti Mandap, Kathmandu, Nepal</li>
+          <li>📞 +977-1-4XXXXXX</li>
+          <li>✉️ support@bhrikutimarket.com.np</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 भृकुटी मार्केट. All rights reserved.</p>
+      <p>Created by <a href="https://www.linkedin.com/in/srijana-yadav/" target="_blank" style="color: var(--accent-color); font-weight: 600; text-decoration: underline;">Srijana Yadav</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/product.js"></script>
+</body>
+</html>

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | भृकुटी मार्केट</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        भृकुटी मार्केट
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Shop</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-trigger">Categories ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html?category=All">All Products</a></li>
+            <li><a href="index.html?category=Phones">Phones</a></li>
+            <li><a href="index.html?category=Laptops">Laptops</a></li>
+            <li><a href="index.html?category=Wearables">Wearables</a></li>
+            <li><a href="index.html?category=Audio">Audio</a></li>
+          </ul>
+        </li>
+        <li class="cart-icon-wrapper">
+          <a href="cart.html" id="nav-cart">
+            Cart 🛒
+            <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Body Content -->
+  <main>
+    <div style="margin-bottom: 1.5rem;">
+      <a href="index.html" style="color: var(--text-secondary); font-weight: 500; display: inline-flex; align-items: center; gap: 0.5rem; transition: var(--transition);">
+        ← Back to Shop
+      </a>
+    </div>
+
+    <!-- Product Details Card -->
+    <div class="details-container glass-panel">
+      <!-- Image Display panel -->
+      <div class="details-image-panel">
+        <img id="details-image" src="" alt="Product Image">
+      </div>
+
+      <!-- Info & Actions panel -->
+      <div class="details-info-panel">
+        <h2 id="details-title">Loading Product...</h2>
+        <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1rem;" id="title-rating-badge">
+          <!-- Average stars badge -->
+        </div>
+        <div class="details-price" id="details-price">$0.00</div>
+        
+        <div class="details-desc-title">Description</div>
+        <p class="details-desc" id="details-desc">Fetching specifications and product overview...</p>
+
+        <!-- Availability Metrics -->
+        <div class="details-meta">
+          <div class="meta-item">
+            <span class="meta-label">Availability</span>
+            <span class="meta-value" id="details-stock">Loading...</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Shipping</span>
+            <span class="meta-value" style="color: var(--success);">Free Delivery</span>
+          </div>
+        </div>
+
+        <!-- Checkout Actions -->
+        <div class="details-actions">
+          <div class="quantity-selector">
+            <button id="btn-qty-minus">-</button>
+            <span id="quantity-val">1</span>
+            <button id="btn-qty-plus">+</button>
+          </div>
+          <button class="btn btn-primary" id="add-to-cart-btn" style="flex: 1; height: 46px;">
+            Add to Cart
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Reviews Section (NEW) -->
+    <div class="reviews-section">
+      <h3 class="section-title">Customer Reviews</h3>
+      
+      <div style="display: grid; grid-template-columns: 1fr 1.5fr; gap: 2.5rem; margin-top: 1.5rem; align-items: start;" class="cart-layout">
+        <!-- Left Column: Ratings Summary & Form -->
+        <div class="glass-panel" style="padding: 2rem; display: flex; flex-direction: column; gap: 1.5rem;">
+          <div>
+            <h4 style="font-size: 1.2rem; margin-bottom: 0.5rem; font-weight:600;">Product Rating</h4>
+            <div style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.25rem;">
+              <span class="star-rating-large" id="details-avg-rating" style="margin-top: -4px;">★★★★★</span>
+              <span style="font-size: 1.5rem; font-weight: 700;" id="details-rating-val">0.0</span>
+            </div>
+            <p style="color: var(--text-muted); font-size: 0.9rem;" id="details-rating-count">Based on 0 reviews</p>
+          </div>
+
+          <!-- Add Review Form -->
+          <div id="review-form-container" style="display: none; border-top: 1px solid var(--border-color); padding-top: 1.5rem;">
+            <h4 style="font-size: 1.2rem; margin-bottom: 1rem; font-weight:600;">Write a Review</h4>
+            <form id="submit-review-form">
+              <div class="form-group">
+                <label>Your Rating</label>
+                <div class="rating-picker">
+                  <input type="radio" name="rating" id="star5" value="5" required><label for="star5">★</label>
+                  <input type="radio" name="rating" id="star4" value="4"><label for="star4">★</label>
+                  <input type="radio" name="rating" id="star3" value="3"><label for="star3">★</label>
+                  <input type="radio" name="rating" id="star2" value="2"><label for="star2">★</label>
+                  <input type="radio" name="rating" id="star1" value="1"><label for="star1">★</label>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="review-comment">Comments</label>
+                <textarea id="review-comment" class="form-control" rows="3" placeholder="Share your experience..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary" style="width: 100%; height: 40px; font-size: 0.95rem;">Submit Review</button>
+            </form>
+          </div>
+          
+          <div id="review-form-guest" style="border-top: 1px solid var(--border-color); padding-top: 1.5rem; text-align: center; color: var(--text-secondary); font-size:0.95rem;">
+            Please <a href="login.html" style="color: var(--accent-color); font-weight: 600; text-decoration: underline;">log in</a> to write a review.
+          </div>
+        </div>
+
+        <!-- Right Column: Reviews list -->
+        <div class="reviews-grid" id="product-reviews-list">
+          <div class="glass-panel review-card" style="text-align: center; color: var(--text-muted); padding:2rem;">
+            No reviews yet. Be the first to share your thoughts!
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global notification toasts -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <span class="logo-icon"></span>
+          भृकुटी मार्केट
+        </a>
+        <p style="max-width: 280px; font-size: 0.95rem; line-height: 1.5;">Kathmandu's premier online destination for next-gen electronics, luxury accessories, and premium tech workflows.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Facebook">🌐</a>
+          <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-icon" aria-label="Instagram">📸</a>
+          <a href="#" class="social-icon" aria-label="GitHub">💻</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="index.html">Browse Collection</a></li>
+          <li><a href="index.html#shop-section">Categories</a></li>
+          <li><a href="cart.html">View Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="admin.html">My Dashboard</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul style="gap: 0.5rem; font-size: 0.95rem;">
+          <li>📍 Bhrikuti Mandap, Kathmandu, Nepal</li>
+          <li>📞 +977-1-4XXXXXX</li>
+          <li>✉️ support@bhrikutimarket.com.np</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 भृकुटी मार्केट. All rights reserved.</p>
+      <p>Created by <a href="https://www.linkedin.com/in/srijana-yadav/" target="_blank" style="color: var(--accent-color); font-weight: 600; text-decoration: underline;">Srijana Yadav</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/product.js"></script>
+</body>
+</html>

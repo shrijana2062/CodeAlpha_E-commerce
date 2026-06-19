@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Account Dashboard | भृकुटी मार्केट</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        भृकुटी मार्केट
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Shop</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-trigger">Categories ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html?category=All">All Products</a></li>
+            <li><a href="index.html?category=Phones">Phones</a></li>
+            <li><a href="index.html?category=Laptops">Laptops</a></li>
+            <li><a href="index.html?category=Wearables">Wearables</a></li>
+            <li><a href="index.html?category=Audio">Audio</a></li>
+          </ul>
+        </li>
+        <li class="cart-icon-wrapper">
+          <a href="cart.html" id="nav-cart">
+            Cart 🛒
+            <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Body Layout -->
+  <main>
+    <h2 class="section-title" id="dashboard-title" style="margin-bottom: 2.5rem;">My Account</h2>
+
+    <div class="admin-layout">
+      <!-- Admin Sidebar Menu (hidden for standard customers) -->
+      <div class="glass-panel admin-sidebar" id="admin-sidebar" style="display: none;">
+        <div class="admin-menu-item active" data-tab="overview">
+          📊 Overview
+        </div>
+        <div class="admin-menu-item" data-tab="products">
+          📦 Products
+        </div>
+        <div class="admin-menu-item" data-tab="orders">
+          🧾 Orders
+        </div>
+        <div class="admin-menu-item" data-tab="customers">
+          👥 Customers
+        </div>
+        <div class="admin-menu-item" data-tab="reviews">
+          ⭐ Reviews
+        </div>
+      </div>
+
+      <!-- Main Dash Content -->
+      <div class="admin-content" id="admin-content">
+        
+        <!-- SECTION 1: Metrics Overview (Admin-Only) -->
+        <div class="admin-section active" id="section-overview">
+          <div class="admin-stats-grid">
+            <div class="glass-panel stat-card">
+              <span class="stat-title">Total Sales Revenue</span>
+              <span class="stat-value" id="stat-sales">$0.00</span>
+            </div>
+            <div class="glass-panel stat-card">
+              <span class="stat-title">Active Products</span>
+              <span class="stat-value" id="stat-products">0</span>
+            </div>
+            <div class="glass-panel stat-card">
+              <span class="stat-title">Customer Purchases</span>
+              <span class="stat-value" id="stat-orders">0</span>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;" class="cart-layout">
+            <div class="glass-panel" style="padding: 2rem;">
+              <h3 style="margin-bottom: 1.5rem; font-weight: 600;">Recent Shop Activities</h3>
+              <div id="recent-activity-container">
+                <!-- Content loaded by admin.js -->
+                <p style="color:var(--text-muted); text-align:center;">Calculating metrics...</p>
+              </div>
+            </div>
+
+            <!-- Fulfillment Analytics CSS Chart -->
+            <div class="glass-panel" style="padding: 2rem;">
+              <h3 style="margin-bottom: 1.5rem; font-weight: 600;">Order Fulfillment Metrics</h3>
+              <div class="analytics-chart-container" id="fulfillment-chart-container">
+                <!-- Progress bars loaded dynamically by admin.js -->
+                <p style="color:var(--text-muted); text-align:center;">Analyzing order statuses...</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTION 2: Product Catalogue CRUD (Admin-Only) -->
+        <div class="admin-section" id="section-products">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.5rem;">
+            <h2 style="font-size: 1.5rem; font-weight: 600;">Product Catalogue</h2>
+            <button class="btn btn-primary" id="btn-add-product">+ Add Product</button>
+          </div>
+
+          <div class="glass-panel table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 80px;">Image</th>
+                  <th>Product Title</th>
+                  <th>Price</th>
+                  <th>Stock Levels</th>
+                  <th style="width: 180px;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-list">
+                <!-- Content loaded by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 3: Orders List (Admin & Customer Shared) -->
+        <div class="admin-section" id="section-orders">
+          <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Manage Customer Orders</h2>
+          <div class="glass-panel table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 100px;">Order ID</th>
+                  <th id="th-user-info">Customer Details</th>
+                  <th>Items Purchased</th>
+                  <th>Total Amount</th>
+                  <th>Date & Time</th>
+                  <th>Fulfillment Status</th>
+                </tr>
+              </thead>
+              <tbody id="orders-table-body">
+                <!-- For customers: custom list is rendered. For admin: full customer logs are rendered. -->
+              </tbody>
+              <!-- Dedicated Admin Body ID -->
+              <tbody id="admin-orders-list">
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 4: User Accounts Management (Admin-Only) -->
+        <div class="admin-section" id="section-customers">
+          <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">User Account Management</h2>
+          <div class="glass-panel table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 80px;">User ID</th>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th style="width: 200px; text-align: right; padding-right: 2rem;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-customers-list">
+                <!-- Content loaded by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- SECTION 5: Reviews Moderation (Admin-Only) -->
+        <div class="admin-section" id="section-reviews">
+          <h2 style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1.5rem;">Customer Reviews Moderation</h2>
+          <div class="glass-panel table-responsive">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width: 100px;">Review ID</th>
+                  <th>Product</th>
+                  <th>Reviewer</th>
+                  <th style="width: 100px;">Rating</th>
+                  <th>Comment</th>
+                  <th style="width: 120px; text-align: right; padding-right: 2rem;">Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-reviews-list">
+                <!-- Content loaded by admin.js -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- PRODUCT CRUD EDITING FORM MODAL -->
+  <div class="modal-overlay" id="product-modal">
+    <div class="glass-panel modal-content">
+      <button class="modal-close" onclick="closeProductModal()">&times;</button>
+      <h3 id="modal-title" style="margin-bottom: 1.5rem; font-size: 1.6rem;">Add New Product</h3>
+      
+      <form id="product-form">
+        <div class="form-group">
+          <label for="prod-name">Product Name</label>
+          <input type="text" id="prod-name" class="form-control" placeholder="e.g. AeroBook Air" required>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="prod-price">Price ($)</label>
+            <input type="number" id="prod-price" class="form-control" placeholder="e.g. 99.99" step="0.01" min="0" required>
+          </div>
+          <div class="form-group">
+            <label for="prod-stock">Stock Quantity</label>
+            <input type="number" id="prod-stock" class="form-control" placeholder="e.g. 10" min="0" required>
+          </div>
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+          <div class="form-group">
+            <label for="prod-image">Image URL Path</label>
+            <input type="text" id="prod-image" class="form-control" placeholder="/assets/images/headphones.png">
+          </div>
+          <div class="form-group">
+            <label for="prod-category">Category</label>
+            <select id="prod-category" class="form-control" required>
+              <option value="Phones">Phones</option>
+              <option value="Laptops">Laptops</option>
+              <option value="Wearables">Wearables</option>
+              <option value="Audio">Audio</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="prod-desc">Description</label>
+          <textarea id="prod-desc" class="form-control" rows="4" placeholder="Describe key attributes..."></textarea>
+        </div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%; height: 46px; margin-top: 1rem;">
+          Save Product
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Global notification toasts -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <span class="logo-icon"></span>
+          भृकुटी मार्केट
+        </a>
+        <p style="max-width: 280px; font-size: 0.95rem; line-height: 1.5;">Kathmandu's premier online destination for next-gen electronics, luxury accessories, and premium tech workflows.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Facebook">🌐</a>
+          <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-icon" aria-label="Instagram">📸</a>
+          <a href="#" class="social-icon" aria-label="GitHub">💻</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="index.html">Browse Collection</a></li>
+          <li><a href="index.html#shop-section">Categories</a></li>
+          <li><a href="cart.html">View Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="admin.html">My Dashboard</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul style="gap: 0.5rem; font-size: 0.95rem;">
+          <li>📍 Bhrikuti Mandap, Kathmandu, Nepal</li>
+          <li>📞 +977-1-4XXXXXX</li>
+          <li>✉️ support@bhrikutimarket.com.np</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 भृकुटी मार्केट. All rights reserved.</p>
+      <p>Created by <a href="https://www.linkedin.com/in/srijana-yadav/" target="_blank" style="color: var(--accent-color); font-weight: 600; text-decoration: underline;">Srijana Yadav</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

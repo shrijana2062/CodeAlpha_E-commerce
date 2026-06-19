@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart | भृकुटी मार्केट</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+  <!-- Header & Navigation -->
+  <header>
+    <div class="navbar">
+      <a href="index.html" class="logo">
+        <span class="logo-icon"></span>
+        भृकुटी मार्केट
+      </a>
+      <ul class="nav-links">
+        <li><a href="index.html">Shop</a></li>
+        <li class="dropdown">
+          <a href="#" class="dropdown-trigger">Categories ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="index.html?category=All">All Products</a></li>
+            <li><a href="index.html?category=Phones">Phones</a></li>
+            <li><a href="index.html?category=Laptops">Laptops</a></li>
+            <li><a href="index.html?category=Wearables">Wearables</a></li>
+            <li><a href="index.html?category=Audio">Audio</a></li>
+          </ul>
+        </li>
+        <li class="cart-icon-wrapper">
+          <a href="cart.html" id="nav-cart" class="active">
+            Cart 🛒
+            <span id="cart-badge" class="cart-badge" style="display: none;">0</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Main Body Content -->
+  <main>
+    <h2 class="section-title" style="margin-bottom: 2.5rem;">Shopping Cart</h2>
+
+    <div class="cart-layout">
+      <!-- Cart Items Section -->
+      <div class="glass-panel cart-items-panel">
+        <div class="cart-header">
+          <span style="font-weight: 600; color: var(--text-secondary);">Product Details</span>
+          <span style="font-weight: 600; color: var(--text-secondary); text-align: right; margin-left: auto;">Quantity</span>
+          <span style="font-weight: 600; color: var(--text-secondary); text-align: right; width: 120px;">Total</span>
+        </div>
+        <div id="cart-items">
+          <!-- Cart items list dynamically inserted by cart.js -->
+          <div style="text-align: center; padding: 2rem;">Loading your cart...</div>
+        </div>
+      </div>
+
+      <!-- Order Summary Card -->
+      <div class="glass-panel cart-summary-panel" id="cart-summary">
+        <!-- Order totals calculation dynamically loaded by cart.js -->
+        <h3 style="margin-bottom: 1rem;">Order Summary</h3>
+        <div style="text-align: center; padding: 1rem; color: var(--text-muted);">Calculating totals...</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Global notification toasts -->
+  <div id="toast-container"></div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-col">
+        <a href="index.html" class="footer-logo">
+          <span class="logo-icon"></span>
+          भृकुटी मार्केट
+        </a>
+        <p style="max-width: 280px; font-size: 0.95rem; line-height: 1.5;">Kathmandu's premier online destination for next-gen electronics, luxury accessories, and premium tech workflows.</p>
+        <div class="footer-socials">
+          <a href="#" class="social-icon" aria-label="Facebook">🌐</a>
+          <a href="#" class="social-icon" aria-label="Twitter">🐦</a>
+          <a href="#" class="social-icon" aria-label="Instagram">📸</a>
+          <a href="#" class="social-icon" aria-label="GitHub">💻</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="index.html">Browse Collection</a></li>
+          <li><a href="index.html#shop-section">Categories</a></li>
+          <li><a href="cart.html">View Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Account</h4>
+        <ul>
+          <li><a href="admin.html">My Dashboard</a></li>
+          <li><a href="login.html">Login</a></li>
+          <li><a href="register.html">Register</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contact Info</h4>
+        <ul style="gap: 0.5rem; font-size: 0.95rem;">
+          <li>📍 Bhrikuti Mandap, Kathmandu, Nepal</li>
+          <li>📞 +977-1-4XXXXXX</li>
+          <li>✉️ support@bhrikutimarket.com.np</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 भृकुटी मार्केट. All rights reserved.</p>
+      <p>Created by <a href="https://www.linkedin.com/in/srijana-yadav/" target="_blank" style="color: var(--accent-color); font-weight: 600; text-decoration: underline;">Srijana Yadav</a></p>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="../js/auth.js"></script>
+  <script src="../js/cart.js"></script>
+</body>
+</html>
